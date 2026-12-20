@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Engineering Study Plan · @Hen Ty</title>
+  <meta name="description" content="30-week AI Engineering study plan with interactive progress tracking, checkpoints, 2-hour session timer, and learning log." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menuToggle" class="icon-btn mobile-only" aria-label="Toggle navigation">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <div>
+          <h1 class="brand-title">AI Engineering Study Plan</h1>
+          <p class="brand-meta">Dec 20, 2026 · @Hen Ty</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="topbar-center">
+      <div class="search-box">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="search" id="searchInput" placeholder="Search weeks, topics, tools (e.g. pgvector, LangGraph, MCP)..." autocomplete="off" />
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <button id="openTimerBtn" class="btn btn-secondary" title="2-Hour Study Session Timer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span class="btn-label">2h Timer</span>
+      </button>
+      <button id="openLogBtn" class="btn btn-secondary" title="Daily Learning Log">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        <span class="btn-label">Learning Log</span>
+      </button>
+      <button id="openBackupBtn" class="icon-btn" title="Export / Import Progress">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      </button>
+      <button id="themeToggle" class="icon-btn" title="Toggle light/dark theme" aria-label="Toggle theme">
+        <svg id="themeIconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <svg id="themeIconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <a href="https://github.com/TyHen88/ai-engineer-study" target="_blank" rel="noopener" class="icon-btn" title="GitHub Repository" aria-label="GitHub Repository">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-progress-card">
+        <div class="progress-header">
+          <span class="progress-label">Overall Progress</span>
+          <span id="sidebarPercent" class="progress-percent">0%</span>
+        </div>
+        <div class="progress-bar-track">
+          <div id="sidebarProgressBar" class="progress-bar-fill" style="width: 0%"></div>
+        </div>
+        <div class="progress-stats-row">
+          <span id="sidebarWeeksStat">0 / 30 weeks</span>
+          <span id="sidebarChecksStat">0 / 0 checks</span>
+        </div>
+        <button id="jumpCurrentWeekBtn" class="btn btn-primary btn-full">
+          Jump to Current Week
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Study plan sections">
+        <div class="nav-group-label">Guide</div>
+        <a href="#how-to-use" class="nav-item">How to use this plan</a>
+        <a href="#overview" class="nav-item">8-Phase Overview</a>
+        <a href="#evals-guide" class="nav-item">Evals from day one</a>
+        <a href="#done-rule" class="nav-item">Learning log &amp; done rule</a>
+
+        <div class="nav-group-label">Phases (Weeks 1–30)</div>
+        <div id="sidebarPhases"></div>
+      </nav>
+    </aside>
+
+    <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+    <main class="main-content">
+      <!-- Hero Dashboard -->
+      <section class="hero-card">
+        <div class="hero-top">
+          <div>
+            <div class="hero-badge">30 Weeks · ~7 Months · 2 hrs/day · 6 days/week</div>
+            <h2>From Foundations to Enterprise AI Capstone</h2>
+            <p class="hero-sub">Build 6 portfolio projects with evals from day one, Python-first backends, and TypeScript/Next.js frontends.</p>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-box">
+              <div id="statWeeks" class="stat-value">0/30</div>
+              <div class="stat-label">Weeks Done</div>
+            </div>
+            <div class="stat-box">
+              <div id="statChecks" class="stat-value">0/0</div>
+              <div class="stat-label">Checkpoints</div>
+            </div>
+            <div class="stat-box">
+              <div id="statPhases" class="stat-value">0/8</div>
+              <div class="stat-label">Phases Done</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-pills" role="group" aria-label="Filter weeks">
+            <button class="pill active" data-filter="all">All Weeks</button>
+            <button class="pill" data-filter="remaining">Remaining</button>
+            <button class="pill" data-filter="completed">Completed</button>
+          </div>
+          <div class="filter-actions">
+            <button id="expandAllBtn" class="btn-link">Expand all</button>
+            <span class="dot-sep">·</span>
+            <button id="collapseAllBtn" class="btn-link">Collapse all</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- How to use this plan -->
+      <section id="how-to-use" class="card collapsible-section">
+        <button class="section-toggle" data-target="howToUseBody" aria-expanded="true">
+          <div>
+            <span class="section-eyebrow">Guide</span>
+            <h3>How to use this plan</h3>
+          </div>
+          <svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div id="howToUseBody" class="section-body"></div>
+      </section>
+
+      <!-- Overview -->
+      <section id="overview" class="card collapsible-section">
+        <button class="section-toggle" data-target="overviewBody" aria-expanded="true">
+          <div>
+            <span class="section-eyebrow">Roadmap</span>
+            <h3>8-Phase Overview</h3>
+          </div>
+          <svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div id="overviewBody" class="section-body"></div>
+      </section>
+
+      <!-- Phases Container -->
+      <div id="phasesContainer"></div>
+
+      <!-- Empty Search State -->
+      <div id="emptyState" class="empty-state" style="display:none">
+        <p>No weeks match your current search or filter.</p>
+        <button id="clearFiltersBtn" class="btn btn-secondary">Clear filters</button>
+      </div>
+
+      <!-- Evals from day one -->
+      <section id="evals-guide" class="card">
+        <span class="section-eyebrow">Methodology</span>
+        <h3>Evals from day one</h3>
+        <div id="evalsGuideBody"></div>
+      </section>
+
+      <!-- Learning log and done rule -->
+      <section id="done-rule" class="card">
+        <span class="section-eyebrow">Habits</span>
+        <h3>Learning log and done rule</h3>
+        <div id="doneRuleBody"></div>
+      </section>
+
+      <footer class="footer">
+        <p id="sourceAttribution"></p>
+        <p>Progress is saved automatically in your browser. Use the Export/Import button to back up or sync across devices.</p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- 2-Hour Session Timer Modal -->
+  <div id="timerModal" class="modal" aria-hidden="true">
+    <div class="modal-backdrop" data-close="timerModal"></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h3>2-Hour Study Session Timer</h3>
+          <p class="modal-sub">Follow the 4-block daily routine</p>
+        </div>
+        <button class="icon-btn" data-close="timerModal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="timerBlocks" class="timer-blocks"></div>
+        <div class="timer-display-wrap">
+          <div id="timerCurrentLabel" class="timer-current-label">Block 1: Plan &amp; Review</div>
+          <div id="timerDisplay" class="timer-display">15:00</div>
+          <div id="timerCurrentDetail" class="timer-current-detail">Read yesterday’s notes and plan today.</div>
+        </div>
+        <div class="timer-controls">
+          <button id="timerStartPause" class="btn btn-primary">Start</button>
+          <button id="timerReset" class="btn btn-secondary">Reset</button>
+          <button id="timerNext" class="btn btn-secondary">Next Block →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Learning Log Modal -->
+  <div id="logModal" class="modal" aria-hidden="true">
+    <div class="modal-backdrop" data-close="logModal"></div>
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <div>
+          <h3>Learning Log</h3>
+          <p class="modal-sub">Write 3 lines after each session &amp; export to <code>LEARNING_LOG.md</code></p>
+        </div>
+        <button class="icon-btn" data-close="logModal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="logForm" class="log-form">
+          <div class="form-row">
+            <div class="form-field">
+              <label for="logDate">Date</label>
+              <input type="date" id="logDate" required />
+            </div>
+            <div class="form-field">
+              <label for="logWeek">Week</label>
+              <select id="logWeek"></select>
+            </div>
+            <div class="form-field">
+              <label for="logScore">Eval Score (optional)</label>
+              <input type="text" id="logScore" placeholder="e.g. 10/10 valid JSON" />
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="logLearned">1. What I learned</label>
+            <input type="text" id="logLearned" placeholder="Key concept or takeaway..." required />
+          </div>
+          <div class="form-field">
+            <label for="logBuilt">2. What I built</label>
+            <input type="text" id="logBuilt" placeholder="Script, feature, test, or eval..." required />
+          </div>
+          <div class="form-field">
+            <label for="logUnclear">3. What is still unclear</label>
+            <input type="text" id="logUnclear" placeholder="Question or edge case to revisit..." required />
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Add Entry</button>
+            <div class="export-group">
+              <button type="button" id="copyLogMdBtn" class="btn btn-secondary">Copy Markdown</button>
+              <button type="button" id="downloadLogMdBtn" class="btn btn-secondary">Download LEARNING_LOG.md</button>
+            </div>
+          </div>
+        </form>
+        <div id="logEntriesList" class="log-entries"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Backup / Restore Modal -->
+  <div id="backupModal" class="modal" aria-hidden="true">
+    <div class="modal-backdrop" data-close="backupModal"></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h3>Backup &amp; Restore Progress</h3>
+          <p class="modal-sub">Export your checkpoints, notes, and learning log as JSON</p>
+        </div>
+        <button class="icon-btn" data-close="backupModal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="backup-actions">
+          <button id="exportJsonBtn" class="btn btn-primary btn-full">Download Progress Backup (.json)</button>
+          <label class="btn btn-secondary btn-full file-btn">
+            Import Progress Backup (.json)
+            <input type="file" id="importJsonInput" accept="application/json" hidden />
+          </label>
+          <hr class="divider" />
+          <button id="resetProgressBtn" class="btn btn-danger btn-full">Reset All Progress</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
